@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energizers – övningar för möten och konferenser</title>
+<meta name="description" content="En samling incheckningar, energizers och pausaktiviteter att använda på möten och konferenser. Filtrera på kategori, gruppstorlek och tid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------------------------------------------------------------
+   FÄRGER – byt hexkoderna här om du får tag på GR:s exakta palett
+   --------------------------------------------------------------- */
+:root{
+  --djup:      #10393c;   /* mörk petrol – rubriker och text */
+  --petrol:    #1d6b6e;   /* primärfärg – knappar, länkar */
+  --grafit:    #4a5a59;   /* sekundär text */
+  --bakgrund:  #f1f4f3;   /* sidans bakgrund */
+  --yta:       #ffffff;   /* kort och paneler */
+  --linje:     #d9e0de;   /* avdelare och kanter */
+
+  /* en färg per kategori */
+  --k-incheckning: #1d6b6e;
+  --k-reflektion:  #45688f;
+  --k-rorelse:     #d95f36;
+  --k-larakanna:   #b8822a;
+  --k-pedagogik:   #6a5a92;
+  --k-paus:        #63863a;
+
+  --radie: 10px;
+  --skugga: 0 1px 2px rgba(16,57,60,.06), 0 6px 20px rgba(16,57,60,.06);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bakgrund);
+  color:var(--djup);
+  font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{font-family:"Bricolage Grotesque","Source Sans 3",sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:var(--petrol)}
+:focus-visible{outline:3px solid var(--petrol);outline-offset:2px;border-radius:4px}
+
+.omslag{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- Topp ---------- */
+.topp{background:var(--yta);border-bottom:1px solid var(--linje)}
+.fargband{display:flex;height:6px}
+.fargband span{flex:1}
+.topp-inne{padding:44px 0 34px}
+.topp h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800}
+.topp .ingress{max-width:60ch;margin:14px 0 0;color:var(--grafit);font-size:1.22rem}
+
+.steg{
+  list-style:none;margin:28px 0 0;padding:0;
+  display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--linje);padding-top:20px;
+}
+.steg li{display:flex;gap:12px;align-items:flex-start;font-size:.98rem;color:var(--grafit);line-height:1.4}
+.steg b{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  background:var(--petrol);color:#fff;
+  font-family:"Bricolage Grotesque",sans-serif;font-size:.85rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- Filter ---------- */
+.filter{
+  position:sticky;top:0;z-index:30;
+  background:var(--djup);color:#fff;
+  padding:22px 0 18px;
+  transition:padding .18s ease;
+}
+.filterrubrik{
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+  font-size:1.05rem;margin:0 0 14px;color:#fff;
+}
+.filter.kompakt{padding:12px 0 10px}
+.filter.kompakt .filterrubrik{display:none}
+
+.filtergrupp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.filtergrupp > .etikett{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;
+  color:rgba(255,255,255,.55);width:118px;flex-shrink:0;font-weight:600;
+}
+.pill{
+  font:inherit;font-size:.92rem;
+  border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;
+  padding:5px 13px;border-radius:100px;cursor:pointer;
+  transition:background .12s ease,border-color .12s ease,color .12s ease;
+}
+.pill:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.pill[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--djup)}
+.pill .prick{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+.filterfot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
+.antal{font-size:.92rem;color:rgba(255,255,255,.7);margin-right:auto}
+.antal strong{color:#fff}
+.filter .knapp{background:var(--k-rorelse);border-color:var(--k-rorelse);color:#fff}
+.filter .knapp:hover{background:#c24f28;border-color:#c24f28}
+.filter .knapp.tyst{background:transparent;border-color:rgba(255,255,255,.3);color:rgba(255,255,255,.85)}
+.filter .knapp.tyst:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.filter :focus-visible{outline-color:#fff}
+
+.knapp{
+  font:inherit;font-weight:600;font-size:.92rem;cursor:pointer;
+  border-radius:var(--radie);padding:8px 16px;border:1px solid var(--petrol);
+  background:var(--petrol);color:#fff;
+}
+.knapp:hover{background:var(--djup);border-color:var(--djup)}
+.knapp.tyst{background:transparent;color:var(--grafit);border-color:var(--linje)}
+.knapp.tyst:hover{background:var(--yta);color:var(--djup);border-color:var(--grafit)}
+
+/* ---------- Kort ---------- */
+.rutnat{
+  display:grid;gap:18px;padding:32px 0 60px;
+  grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+  align-items:start;
+}
+.kort{
+  background:var(--yta);border:1px solid var(--linje);border-radius:var(--radie);
+  box-shadow:var(--skugga);overflow:hidden;position:relative;
+  border-left:5px solid var(--kfarg);
+}
+.kort-topp{width:100%;text-align:left;background:none;border:0;font:inherit;color:inherit;padding:20px 22px;cursor:pointer;display:block}
+.kort-topp:hover .titel{color:var(--petrol)}
+.kategori{
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.13em;font-weight:600;
+  color:var(--kfarg);margin-bottom:9px;
+}
+.titel{font-family:"Bricolage Grotesque",sans-serif;font-size:1.32rem;font-weight:600;line-height:1.15;margin:0 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tagg{
+  font-size:.78rem;color:var(--grafit);background:var(--bakgrund);
+  border:1px solid var(--linje);border-radius:100px;padding:2px 10px;
+}
+.oppna{position:absolute;top:20px;right:20px;color:var(--grafit);font-size:1.3rem;line-height:1;transition:transform .18s ease}
+.kort.oppen .oppna{transform:rotate(45deg)}
+
+.kropp{padding:0 22px 22px;border-top:1px solid var(--linje);margin-top:4px;padding-top:18px}
+.kort:not(.oppen) .kropp{display:none}
+.kropp p{margin:0 0 14px}
+.kropp ul{margin:0 0 14px;padding-left:20px}
+.kropp li{margin-bottom:6px}
+.kropp p:last-child,.kropp ul:last-child{margin-bottom:0}
+
+.obs{
+  background:#fdf6ec;border-left:3px solid var(--k-larakanna);
+  padding:12px 16px;border-radius:0 6px 6px 0;font-size:.95rem;margin:0 0 16px;
+}
+.obs strong{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--k-larakanna);margin-bottom:3px}
+.obs.tips{background:#eef4ee;border-left-color:var(--k-paus)}
+.obs.tips strong{color:var(--k-paus)}
+
+.qr{margin:0 0 16px;padding:0;display:none}
+.qr.klar{display:block;width:150px}
+.qr svg{width:100%;height:auto;display:block;border:1px solid var(--linje);border-radius:6px;background:#fff}
+.qr figcaption{font-size:.78rem;color:var(--grafit);margin-top:6px;line-height:1.3}
+.storvy-inne .qr.klar{width:250px}
+.storvy-inne .qr figcaption{font-size:1rem}
+
+.lankar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.lank{
+  display:inline-block;font-size:.9rem;font-weight:600;text-decoration:none;
+  border:1px solid var(--linje);border-radius:var(--radie);padding:6px 13px;
+  color:var(--petrol);background:var(--bakgrund);
+}
+.lank:hover{border-color:var(--petrol);background:var(--yta)}
+.lank::after{content:" ↗";font-weight:400}
+
+.film{position:relative;aspect-ratio:16/9;width:100%;border-radius:6px;overflow:hidden;background:var(--djup);margin:0 0 16px;border:0;padding:0;cursor:pointer;display:block}
+.film img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.film .spela{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:600;font-size:.95rem;
+}
+.film .spela span{background:rgba(16,57,60,.85);padding:9px 18px;border-radius:100px}
+.film:hover .spela span{background:var(--petrol)}
+.film iframe{width:100%;height:100%;border:0;display:block}
+
+.status{font-size:.85rem;color:var(--grafit);font-style:italic;margin:0 0 16px}
+
+/* ---------- Storvy ---------- */
+.storvy{position:fixed;inset:0;z-index:100;background:var(--yta);display:flex;flex-direction:column}
+.storvy[hidden]{display:none}
+.storvy-topp{display:flex;align-items:center;gap:16px;padding:16px 28px;border-bottom:1px solid var(--linje);flex-wrap:wrap}
+.storvy-kategori{font-size:.75rem;text-transform:uppercase;letter-spacing:.13em;font-weight:600;color:var(--kfarg);margin-right:auto}
+.timer{font-family:"Bricolage Grotesque",sans-serif;font-size:1.9rem;font-weight:600;font-variant-numeric:tabular-nums;min-width:105px;text-align:right}
+.timer.slut{color:var(--k-rorelse)}
+.storvy-inne{flex:1;overflow-y:auto;padding:40px 28px 60px}
+.storvy-inne .inner{max-width:900px;margin:0 auto}
+.storvy-inne h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;margin-bottom:8px}
+.storvy-inne .meta{margin-bottom:28px}
+.storvy-inne p,.storvy-inne li{font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.5}
+.storvy-inne .obs{font-size:1.05rem}
+.storvy-inne .film,.storvy-inne .lankar{display:none}
+
+/* ---------- Fot ---------- */
+.fot{border-top:1px solid var(--linje);background:var(--yta);padding:28px 0;font-size:.92rem;color:var(--grafit)}
+.fot p{margin:0 0 6px;max-width:70ch}
+
+.tomt{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--grafit)}
+
+.uppmaning{
+  grid-column:1/-1;padding:52px 32px;text-align:center;
+  border:1px dashed var(--linje);border-radius:var(--radie);background:var(--yta);
+}
+.uppmaning p{margin:0 auto;max-width:46ch;color:var(--grafit)}
+.uppmaning-rubrik{
+  font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:600;
+  color:var(--djup)!important;margin-bottom:10px!important;
+}
+
+@media (max-width:820px){
+  .steg{grid-template-columns:1fr;gap:10px;margin-top:22px;padding-top:16px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .omslag{padding:0 18px}
+  .filter{position:static}
+  .filtergrupp > .etikett{width:100%;margin-bottom:2px}
+  .rutnat{grid-template-columns:1fr}
+  .storvy-inne{padding:28px 20px 50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topp">
+  <div class="fargband" aria-hidden="true">
+    <span style="background:var(--k-incheckning)"></span>
+    <span style="background:var(--k-reflektion)"></span>
+    <span style="background:var(--k-rorelse)"></span>
+    <span style="background:var(--k-larakanna)"></span>
+    <span style="background:var(--k-pedagogik)"></span>
+    <span style="background:var(--k-paus)"></span>
+  </div>
+  <div class="omslag topp-inne">
+    <h1>Energizers</h1>
+    <p class="ingress">Övningar att plocka in i möten, kurser och konferenser.</p>
+    <ol class="steg">
+      <li><b>1</b><span>Filtrera fram det som passar gruppen och tiden du har.</span></li>
+      <li><b>2</b><span>Öppna kortet och läs instruktionen.</span></li>
+      <li><b>3</b><span>Tryck Visa stort när du står framför rummet.</span></li>
+    </ol>
+  </div>
+</header>
+
+<div class="filter" id="filter">
+  <div class="omslag">
+    <p class="filterrubrik">Börja här</p>
+    <div class="filtergrupp" id="f-kategori" role="group" aria-label="Filtrera på kategori">
+      <span class="etikett">Kategori</span>
+    </div>
+    <div class="filtergrupp" id="f-storlek" role="group" aria-label="Filtrera på gruppstorlek">
+      <span class="etikett">Gruppstorlek</span>
+    </div>
+    <div class="filtergrupp" id="f-tid" role="group" aria-label="Filtrera på tidsåtgång">
+      <span class="etikett">Tid</span>
+    </div>
+    <div class="filterfot">
+      <p class="antal" id="antal" aria-live="polite"></p>
+      <button class="knapp" id="slumpa" type="button">Slumpa en övning</button>
+      <button class="knapp tyst" id="visa-alla" type="button">Visa alla</button>
+      <button class="knapp tyst" id="rensa" type="button">Rensa filter</button>
+    </div>
+  </div>
+</div>
+
+<main class="omslag rutnat" id="lista"></main>
+
+<footer class="fot">
+  <div class="omslag">
+    <p>Övningarna är samlade internt och får gärna byggas på. Har du en övning som fungerar bra – hör av dig så lägger vi in den.</p>
+  </div>
+</footer>
+
+<div class="storvy" id="storvy" hidden role="dialog" aria-modal="true" aria-labelledby="storvy-titel">
+  <div class="storvy-topp">
+    <span class="storvy-kategori" id="storvy-kategori"></span>
+    <span class="timer" id="timer">00:00</span>
+    <button class="knapp" id="timer-start" type="button">Starta</button>
+    <button class="knapp tyst" id="timer-noll" type="button">Nollställ</button>
+    <button class="knapp tyst" id="storvy-stang" type="button">Stäng</button>
+  </div>
+  <div class="storvy-inne"><div class="inner" id="storvy-inne"></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" onload="if(window.rita)rita()" onerror="this.dataset.fel=1"></script>
+<script>
+/* =====================================================================
+   ÖVNINGARNA
+   Lägg till en ny övning genom att kopiera ett helt block { ... },
+   klistra in det och byta ut texten. Glöm inte kommatecknet mellan blocken.
+
+   kategori: incheckning | reflektion | rorelse | larakanna | pedagogik | paus
+   storlek:  ["mindre"] och/eller ["storre"]
+   tid:      "under5" eller "over5"
+   ===================================================================== */
+const ovningar = [
+{
+  titel:"Skriv ditt namn lodrätt",
+  kategori:"incheckning", storlek:["mindre"], tid:"over5", tidText:"10–15 min", minuter:12,
+  text:`Var och en skriver sitt förnamn lodrätt på ett papper. För varje bokstav skriver man ett ord som börjar på den bokstaven och som säger något om en själv.
+
+Sedan presenterar sig deltagarna för varandra utifrån sin lista – i par, vid bordet eller i helgrupp beroende på hur många ni är.`,
+  obs:"I större grupper räcker det att var och en väljer ut en enda bokstav att berätta om. Annars tar rundan över 10 minuter."
+},
+{
+  titel:"Slumpad incheckningsfråga",
+  kategori:"incheckning", storlek:["mindre","storre"], tid:"over5", tidText:"5–10 min", minuter:8,
+  text:`Projicera slumpgeneratorn och låt den dra en fråga. Alla svarar i tur och ordning, eller så drar du en ny fråga till varje bord.
+
+Fungerar lika bra som mjukstart på morgonen som för att få igång rummet efter lunch. Beroende av vilken kategori av frågor du väljer får övningen olika syften.`,
+  lankar:[{text:"Checka in",url:"https://checkinfragor.netlify.app/"}],
+  qr:"https://checkinfragor.netlify.app/"
+},
+{
+  titel:"Vad betyder ditt namn",
+  kategori:"incheckning", storlek:["mindre"], tid:"over5", tidText:"10–15 min", minuter:12,
+  text:`Var och en berättar historien bakom sitt för- eller efternamn: vad det betyder, vem som valde det, om det finns en tradition eller en släkting bakom.
+
+Övningen ger ofta oväntade berättelser och lyfter fram bakgrunder som annars inte kommer fram i ett arbetsmöte.`,
+  obs:"Alla har inte en historia de vill dela, och för en del är namnet laddat. Säg tydligt att man väljer själv hur mycket man berättar."
+},
+{
+  titel:"Placera dig i rummet",
+  kategori:"incheckning", storlek:["mindre","storre"], tid:"over5", tidText:"5–10 min", minuter:8,
+  text:`Deltagarna placerar sig fysiskt i rummet utifrån en fråga, helst helt utan ord. Rummet blir ett diagram och alla ser fördelningen direkt.
+
+Två frågor som fungerar bra:
+
+- Geografi: ställ er utifrån hur långt ni har hemifrån till den här lokalen. Den här väggen är närmast, den där är längst bort.
+- Erfarenhet: ställ er på en linje utifrån hur länge ni arbetat med eller som … Välj ut något som är relevant för ert sammanhang.
+
+Ställ gärna en följdfråga till någon i varje ände när alla står still. Ett annat sätt är att gå från ena änden till den andra och be var och en säga till exempel var de bor, om det var det frågan gällde.`,
+  obs:"Tystnaden är själva poängen. Gruppen måste lösa uppgiften med gester och ögonkontakt, och det blir en energizer i sig."
+},
+{
+  titel:"Koppla temat till något aktuellt",
+  kategori:"incheckning", storlek:["mindre","storre"], tid:"under5", tidText:"Under 5 min", minuter:4,
+  text:`Ställ en fråga som binder ihop konferensens tema med något lättsamt och dagsaktuellt. Till exempel: om nya socialtjänstlagen var en schlager, vilken skulle det vara?
+
+Låt en eller flera föreläsare svara först, eller som start på respektive pass. Ge gärna publiken chansen att svara sin granne på samma fråga vid ett tillfälle mot slutet.`,
+  obs:"Be aldrig en föreläsare om det här på stående fot. Skicka frågan i förväg så hen hinner tänka – annars är det inte schyst."
+},
+
+{
+  titel:"Vad tar du med dig",
+  kategori:"reflektion", storlek:["mindre","storre"], tid:"under5", tidText:"3–5 min", minuter:4,
+  text:`Avsluta föreläsningen, eller bryt mitt i den, med en enda fråga: vad tar du med dig till din arbetsvardag härifrån?
+
+Deltagarna svarar sin granne under några minuter. En möjlighet är att sedan be två eller tre att dela i helgrupp.`
+},
+{
+  titel:"Värderingslinje efter föreläsningen",
+  kategori:"reflektion", storlek:["mindre","storre"], tid:"over5", tidText:"5–10 min", minuter:8,
+  text:`Be föreläsaren avsluta sin föreläsning med ett påstående att ta ställning till. Deltagarna placerar sig på en tänkt linje genom rummet, från håller med helt till håller inte alls med.
+
+Fråga sedan två eller tre personer på olika ställen på linjen varför de står just där.
+
+Exempel på påstående: vi har redan de verktyg vi behöver, det handlar bara om att börja använda dem.`,
+  obs:"Stäm av påståendet med föreläsaren i förväg. Ett bra påstående delar rummet, ett dåligt samlar alla i samma ände och då händer ingenting."
+},
+
+{
+  titel:"Sten, sax, påse",
+  kategori:"rorelse", storlek:["mindre","storre"], tid:"under5", tidText:"3–5 min", minuter:5,
+  text:`Deltagarna spelar mot skärmen. Förlorar man sätter man sig ner. För en snabbare variant sätter sig alla som inte vinner ner.
+
+Använd sidan för att visa reglerna och hålla tempot uppe.`,
+  lankar:[{text:"Sten, sax, påse",url:"https://stensaxpase2.netlify.app/"}]
+},
+{
+  titel:"Fem minuters stående yoga",
+  kategori:"rorelse", storlek:["mindre","storre"], tid:"over5", tidText:"5 min", minuter:5,
+  text:`Stående stretch som fungerar i vanliga kläder mellan stolsraderna, utan matta och utan ombyte.
+
+Öppna klippet på storbild och gör övningarna tillsammans. Säg innan att man deltar i den utsträckning kroppen tillåter.`,
+  lankar:[{text:"5 min stående yoga (YouTube)",url:"https://www.youtube.com/watch?v=NMBuSMxrSaY"}]
+},
+{
+  titel:"Quiz med udda frågor",
+  kategori:"rorelse", storlek:["mindre","storre"], tid:"over5", tidText:"5–10 min", minuter:8,
+  text:`Bygg ett kort quiz i Mentimeter, Kahoot eller motsvarande, men håll frågorna udda snarare än sakliga.
+
+Fem frågor räcker. Poängen är skratten och tävlingsmomentet, inte kunskapskontrollen. Låt gärna bordet svara tillsammans så att även de som inte har telefonen framme är med.`
+},
+{
+  titel:"Skicka pulsen",
+  kategori:"rorelse", storlek:["mindre"], tid:"over5", tidText:"5–10 min", minuter:8,
+  text:`Gruppen står eller sitter i ring och skickar en tryckning runt varvet. Tre varianter som kan vara mer eller mindre lämpliga beroende av sammanhang:
+
+- Håll varandras händer och skicka pulsen via tryckning. Personen till höger om dig trycker din högra hand, du får pulsen, och då trycker du handen för personen till vänster om dig och skickar den vidare.
+- Alla sitter ner och lägger händerna på sina egna knän och klappar runt pulsen.
+- Alla sitter ner och lägger händerna korsvis på grannarnas knän och klappar runt pulsen. Du lägger din vänstra hand på vänstra grannens högra knä, och hen har sin högra hand på ditt vänstra knä.
+
+För att få lite mer tävling i det kan ni ta tid på ett varv och låta gruppen försöka slå sitt eget rekord.`,
+  obs:"Anpassa graden av kroppskontakt till det som deltagarna är bekväma med."
+},
+{
+  titel:"Räkna till tjugo",
+  kategori:"rorelse", storlek:["mindre"], tid:"over5", tidText:"5–10 min", minuter:8,
+  text:`Gruppen står i ring och ska räkna gemensamt till tjugo. Vem som helst får säga nästa siffra, men säger två personer samtidigt börjar räkningen om från ett.
+
+Ingen får prata om taktik och ingen får peka ut vems tur det är. Gruppen måste känna av varandra. Höj till femtio eller hundra om de klarar tjugo snabbt.`
+},
+{
+  titel:"Plocka äpplen efter färg",
+  kategori:"rorelse", storlek:["mindre","storre"], tid:"under5", tidText:"2–3 min", minuter:3,
+  text:`Alla ställer sig upp och plockar äpplen efter färgen på skärmen: röd skärm betyder höger hand, blå skärm vänster hand, båda färgerna samtidigt betyder båda händerna.
+
+Förloppet börjar lugnt och ökar successivt i takt. Den som gör fel sätter sig ner.
+
+Kör testläget först så att publiken hinner förstå reglerna innan det går på riktigt.`,
+  lankar:[{text:"Äppelspelet",url:"https://appelspelet.netlify.app/"}]
+},
+
+{
+  titel:"Triader – minsta gemensamma nämnaren",
+  kategori:"larakanna", storlek:["mindre","storre"], tid:"over5", tidText:"10–15 min", minuter:12,
+  text:`Deltagarna bildar grupper om tre och letar efter sin minsta gemensamma nämnare: något som förenar just de tre, men som troligen inte gäller alla andra i rummet.
+
+När de hittat den bestämmer de en sak att göra tillsammans efter eventet eller mötet – skicka en bild, ta en fika, dela en länk. Det ger en konkret anledning att höras igen.`
+},
+
+{
+  titel:"Byt plats i rummet",
+  kategori:"pedagogik", storlek:["mindre","storre"], tid:"under5", tidText:"3–5 min", minuter:4,
+  text:`Be alla resa sig och sätta sig vid ett annat bord, med människor de inte suttit med tidigare under dagen.
+
+Knyt ihop det med innehållet: att byta plats fysiskt är samma rörelse som att byta perspektiv, och det är precis vad kursen handlar om.`
+},
+{
+  titel:"Bollar i ring",
+  kategori:"pedagogik", storlek:["mindre"], tid:"over5", tidText:"10–15 min", minuter:12,
+  text:`Gruppen står i ring och kastar en boll i en bestämd ordning som alla först får lära sig. Samma ordning varje varv.
+
+När ordningen sitter kastar du in fler bollar, en i taget, tills det spårar ur. Ge gruppen ett andra försök efter ett kort strategisamtal.
+
+Efterprat: vad hände när det blev för många bollar i luften samtidigt? Vem kastade vidare utan att se efter om mottagaren var redo? Vad hade behövt lämnas över till någon annan?`
+},
+
+{
+  titel:"Tipspromenad i lokalen",
+  kategori:"paus", storlek:["storre"], tid:"over5", tidText:"20–30 min", minuter:25,
+  text:`Sätt upp frågor runt om i lokalen och låt deltagarna gå runt och svara under pausen.
+
+Finns det utställare: lägg en fråga hos varje utställare för att styra minglet dit. Be utställarna formulera en fråga som leder till ett samtal, inte bara till ett rätt svar.
+
+Vid många utställare, gör flera versioner av tipslappen med tio frågor var plus en utslagsfråga. Då sprids deltagarna jämnt och alla utställare får ungefär lika många besök.`,
+  tips:"Vinnaren kan avgöras på utslagsfrågan, eller genom lottning bland alla som svarat på allt. Då slipper du sitta med hundratals lappar att rätta."
+},
+{
+  titel:"Lärandemål för minglet",
+  kategori:"paus", storlek:["storre"], tid:"over5", tidText:"20–30 min", minuter:25,
+  text:`Ge deltagarna en uppgift att lösa under minglet, kopplad till konferensens tema, som kräver att de pratar med någon de inte känner.
+
+Till exempel: hitta tre personer som arbetar i en annan kommun än du och fråga hur de har löst den här frågan.
+
+Uppgiften ger en anledning att gå fram till någon, och det är det svåra momentet för de flesta.`
+}
+];
+
+/* ===================== Etiketter och uppslag ===================== */
+const kategoriNamn = {
+  incheckning:"Incheckning",
+  reflektion:"Reflektion",
+  rorelse:"Rörelse och energi",
+  larakanna:"Lära känna",
+  pedagogik:"Pedagogiskt syfte",
+  paus:"Pausaktivitet"
+};
+const storlekNamn = {mindre:"Mindre grupp", storre:"Större grupp"};
+const tidNamn = {under5:"Under 5 min", over5:"5 min och mer"};
+
+const valt = {kategori:new Set(), storlek:new Set(), tid:new Set()};
+let visaAlla = false;
+
+/* ===================== Hjälpfunktioner ===================== */
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+function tillHtml(text){
+  return text.trim().split(/\n\s*\n/).map(block => {
+    const rader = block.split("\n").map(r => r.trim()).filter(Boolean);
+    if (rader.every(r => r.startsWith("- "))) {
+      return "<ul>" + rader.map(r => "<li>" + esc(r.slice(2)) + "</li>").join("") + "</ul>";
+    }
+    return "<p>" + esc(rader.join(" ")) + "</p>";
+  }).join("");
+}
+
+/* ===================== Bygg filterknappar ===================== */
+function byggFilter(behallareId, grupp, uppslag, medPrick){
+  const behallare = document.getElementById(behallareId);
+  Object.keys(uppslag).forEach(nyckel => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pill";
+    b.setAttribute("aria-pressed","false");
+    b.dataset.grupp = grupp;
+    b.dataset.nyckel = nyckel;
+    b.innerHTML = (medPrick ? '<span class="prick" style="background:var(--k-'+nyckel+')"></span>' : "") + esc(uppslag[nyckel]);
+    b.addEventListener("click", () => {
+      const pa = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", pa ? "false" : "true");
+      pa ? valt[grupp].delete(nyckel) : valt[grupp].add(nyckel);
+      visaAlla = false;
+      rita();
+    });
+    behallare.appendChild(b);
+  });
+}
+byggFilter("f-kategori","kategori",kategoriNamn,true);
+byggFilter("f-storlek","storlek",storlekNamn,false);
+byggFilter("f-tid","tid",tidNamn,false);
+
+/* ===================== Filtrera och rita ===================== */
+function passar(o){
+  if (valt.kategori.size && !valt.kategori.has(o.kategori)) return false;
+  if (valt.storlek.size && !o.storlek.some(s => valt.storlek.has(s))) return false;
+  if (valt.tid.size && !valt.tid.has(o.tid)) return false;
+  return true;
+}
+
+function kortHtml(o, i){
+  let h = '<article class="kort" style="--kfarg:var(--k-'+o.kategori+')" data-index="'+i+'">';
+  h += '<button class="kort-topp" type="button" aria-expanded="false">';
+  h += '<span class="oppna" aria-hidden="true">+</span>';
+  h += '<p class="kategori">'+esc(kategoriNamn[o.kategori])+'</p>';
+  h += '<h2 class="titel">'+esc(o.titel)+'</h2>';
+  h += '<p class="meta"><span class="tagg">'+esc(o.tidText)+'</span>';
+  o.storlek.forEach(s => { h += '<span class="tagg">'+esc(storlekNamn[s])+'</span>'; });
+  h += '</p></button>';
+
+  h += '<div class="kropp">';
+  if (o.video) {
+    h += '<button class="film" type="button" data-video="'+esc(o.video)+'" aria-label="Spela klippet '+esc(o.videoTitel||o.titel)+'">';
+    h += '<img src="https://i.ytimg.com/vi/'+esc(o.video)+'/hqdefault.jpg" alt="" loading="lazy">';
+    h += '<span class="spela"><span>Spela klippet</span></span></button>';
+  }
+  h += tillHtml(o.text);
+  if (o.obs) h += '<p class="obs"><strong>Tänk på</strong>'+esc(o.obs)+'</p>';
+  if (o.tips) h += '<p class="obs tips"><strong>Tips</strong>'+esc(o.tips)+'</p>';
+  if (o.status) h += '<p class="status">'+esc(o.status)+'</p>';
+  if (o.lankar) {
+    h += '<p class="lankar">';
+    o.lankar.forEach(l => { h += '<a class="lank" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.text)+'</a>'; });
+    h += '</p>';
+  }
+  if (o.qr) h += '<figure class="qr" data-qr="'+esc(o.qr)+'"><figcaption>Skanna för att öppna på egen telefon</figcaption></figure>';
+  h += '<button class="knapp visa-stort" type="button" data-index="'+i+'">Visa stort</button>';
+  h += '</div></article>';
+  return h;
+}
+
+/* Ritar QR-koder. Biblioteket laddas från cdnjs; saknas det visas ingen kod
+   och länken ovanför fungerar som vanligt. */
+function ritaQr(rot){
+  if (typeof qrcode === "undefined") return;
+  rot.querySelectorAll(".qr[data-qr]").forEach(fig => {
+    try {
+      const q = qrcode(0, "M");
+      q.addData(fig.dataset.qr);
+      q.make();
+      fig.insertAdjacentHTML("afterbegin", q.createSvgTag({scalable:true}));
+      fig.classList.add("klar");
+    } catch (e) { /* koden hoppas över, länken räcker */ }
+  });
+}
+
+function rita(){
+  const lista = document.getElementById("lista");
+  const traffar = ovningar.map((o,i) => ({o,i})).filter(x => passar(x.o));
+  const antalEl = document.getElementById("antal");
+
+  if (!visaAlla && !(valt.kategori.size && valt.storlek.size)) {
+    const saknas = [];
+    if (!valt.kategori.size) saknas.push("en kategori");
+    if (!valt.storlek.size) saknas.push("en gruppstorlek");
+    lista.innerHTML = '<div class="uppmaning">'
+      + '<p class="uppmaning-rubrik">Välj ' + saknas.join(" och ") + ' ovan</p>'
+      + '<p>Då visas de övningar som passar. Vill du bläddra fritt bland alla '
+      + ovningar.length + ' övningarna trycker du på Visa alla.</p>'
+      + '</div>';
+    antalEl.innerHTML = "Inga övningar visas än";
+    return;
+  }
+
+  lista.innerHTML = traffar.length
+    ? traffar.map(x => kortHtml(x.o, x.i)).join("")
+    : '<p class="tomt">Inga övningar matchar de valda filtren. Prova att ta bort ett av dem.</p>';
+  const n = traffar.length;
+  antalEl.innerHTML = "<strong>"+n+"</strong> "+(n===1 ? "övning" : "övningar")+" av "+ovningar.length;
+  ritaQr(lista);
+}
+
+/* ===================== Interaktion i listan ===================== */
+document.getElementById("lista").addEventListener("click", e => {
+  const topp = e.target.closest(".kort-topp");
+  if (topp) {
+    const kort = topp.closest(".kort");
+    const oppen = kort.classList.toggle("oppen");
+    topp.setAttribute("aria-expanded", oppen ? "true" : "false");
+    return;
+  }
+  const film = e.target.closest(".film");
+  if (film && film.dataset.video) {
+    const id = film.dataset.video;
+    const ram = document.createElement("div");
+    ram.className = "film";
+    ram.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1" title="Filmklipp" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    film.replaceWith(ram);
+    return;
+  }
+  const stort = e.target.closest(".visa-stort");
+  if (stort) oppnaStorvy(Number(stort.dataset.index));
+});
+
+function nollstallFilter(){
+  Object.values(valt).forEach(s => s.clear());
+  document.querySelectorAll(".pill").forEach(p => p.setAttribute("aria-pressed","false"));
+}
+document.getElementById("rensa").addEventListener("click", () => {
+  nollstallFilter();
+  visaAlla = false;
+  rita();
+});
+document.getElementById("visa-alla").addEventListener("click", () => {
+  nollstallFilter();
+  visaAlla = true;
+  rita();
+});
+
+document.getElementById("slumpa").addEventListener("click", () => {
+  const traffar = ovningar.map((o,i) => ({o,i})).filter(x => passar(x.o));
+  if (!traffar.length) return;
+  oppnaStorvy(traffar[Math.floor(Math.random()*traffar.length)].i);
+});
+
+/* ===================== Storvy och timer ===================== */
+const storvy = document.getElementById("storvy");
+const timerEl = document.getElementById("timer");
+const startKnapp = document.getElementById("timer-start");
+let sekunder = 0, utgang = 0, intervall = null, senastFokus = null;
+
+function visaTid(){
+  const m = String(Math.floor(Math.max(sekunder,0)/60)).padStart(2,"0");
+  const s = String(Math.max(sekunder,0)%60).padStart(2,"0");
+  timerEl.textContent = m+":"+s;
+  timerEl.classList.toggle("slut", sekunder <= 0);
+}
+function stoppa(){
+  clearInterval(intervall); intervall = null; startKnapp.textContent = "Starta";
+}
+startKnapp.addEventListener("click", () => {
+  if (intervall) { stoppa(); return; }
+  startKnapp.textContent = "Pausa";
+  intervall = setInterval(() => {
+    sekunder--; visaTid();
+    if (sekunder <= 0) stoppa();
+  }, 1000);
+});
+document.getElementById("timer-noll").addEventListener("click", () => {
+  stoppa(); sekunder = utgang; visaTid();
+});
+
+function oppnaStorvy(i){
+  const o = ovningar[i];
+  senastFokus = document.activeElement;
+  storvy.style.setProperty("--kfarg","var(--k-"+o.kategori+")");
+  document.getElementById("storvy-kategori").textContent = kategoriNamn[o.kategori];
+  let h = '<h2 id="storvy-titel">'+esc(o.titel)+'</h2>';
+  h += '<p class="meta"><span class="tagg">'+esc(o.tidText)+'</span>';
+  o.storlek.forEach(s => { h += '<span class="tagg">'+esc(storlekNamn[s])+'</span>'; });
+  h += '</p>';
+  h += tillHtml(o.text);
+  if (o.obs) h += '<p class="obs"><strong>Tänk på</strong>'+esc(o.obs)+'</p>';
+  if (o.tips) h += '<p class="obs tips"><strong>Tips</strong>'+esc(o.tips)+'</p>';
+  if (o.qr) h += '<figure class="qr" data-qr="'+esc(o.qr)+'"><figcaption>Skanna för att öppna på egen telefon</figcaption></figure>';
+  document.getElementById("storvy-inne").innerHTML = h;
+  ritaQr(document.getElementById("storvy-inne"));
+  utgang = (o.minuter || 5) * 60;
+  sekunder = utgang;
+  stoppa(); visaTid();
+  storvy.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.getElementById("storvy-stang").focus();
+}
+function stangStorvy(){
+  stoppa();
+  storvy.hidden = true;
+  document.body.style.overflow = "";
+  if (senastFokus) senastFokus.focus();
+}
+document.getElementById("storvy-stang").addEventListener("click", stangStorvy);
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && !storvy.hidden) stangStorvy();
+});
+
+rita();
+window.rita = rita;
+
+/* Filterpanelen krymper när man skrollat förbi toppen */
+const filterPanel = document.getElementById("filter");
+const toppen = document.querySelector(".topp");
+window.addEventListener("scroll", () => {
+  filterPanel.classList.toggle("kompakt", window.scrollY > toppen.offsetHeight - 60);
+}, {passive:true});
+</script>
+</body>
+</html>
