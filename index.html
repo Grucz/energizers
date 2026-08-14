@@ -82,7 +82,10 @@ a{color:var(--petrol)}
   font-size:1.05rem;margin:0 0 14px;color:#fff;
 }
 .filter.kompakt{padding:12px 0 10px}
-.filter.kompakt .filterrubrik{display:none}
+.filter.kompakt .filterrubrik{
+  height:0;margin:0;overflow:hidden;opacity:0;
+}
+.filterrubrik{transition:height .18s ease,margin .18s ease,opacity .12s ease}
 
 .filtergrupp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
 .filtergrupp > .etikett{
@@ -712,12 +715,28 @@ document.addEventListener("keydown", e => {
 rita();
 window.rita = rita;
 
-/* Filterpanelen krymper när man skrollat förbi toppen */
+/* Filterpanelen krymper när man skrollat förbi toppen.
+
+   Två gränser i stället för en. Panelen krymper först vid nedre gränsen och
+   växer inte tillbaka förrän man skrollat en bra bit över den övre. Utan den
+   marginalen kan panelen pendla: krymper den blir sidan kortare, webbläsaren
+   drar upp skrollpositionen, gränsen underskrids, panelen växer igen. */
 const filterPanel = document.getElementById("filter");
 const toppen = document.querySelector(".topp");
+let vantar = false;
+
+function justeraPanel(){
+  vantar = false;
+  const grans = toppen.offsetHeight - 60;
+  const kompakt = filterPanel.classList.contains("kompakt");
+  if (!kompakt && window.scrollY > grans) filterPanel.classList.add("kompakt");
+  else if (kompakt && window.scrollY < grans - 150) filterPanel.classList.remove("kompakt");
+}
+
 window.addEventListener("scroll", () => {
-  filterPanel.classList.toggle("kompakt", window.scrollY > toppen.offsetHeight - 60);
+  if (!vantar) { vantar = true; requestAnimationFrame(justeraPanel); }
 }, {passive:true});
+justeraPanel();
 </script>
 </body>
 </html>
